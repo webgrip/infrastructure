@@ -9,7 +9,7 @@
 # anonymous pulls, so unlike the other REGISTRY_* ARGs this one DEFAULTS to the proxy.
 ARG REGISTRY_DHI=harbor.webgrip.dev/dhi
 # renovate: datasource=docker depName=dhi.io/alpine-base versioning=docker
-ARG BASE_IMAGE=${REGISTRY_DHI}/alpine-base:3.24-dev@sha256:7182e0bc2f186386bb23bc0718508913450ba1876e93cf07e5e3cf263c4dbb63
+ARG BASE_IMAGE=${REGISTRY_DHI}/alpine-base:3.24-dev@sha256:bddc9927bca43868e2e22f8e459f98d8bd3bd5ba8320d2975681f17985efaa9a
 FROM ${BASE_IMAGE}
 
 ARG BASE_IMAGE
@@ -25,8 +25,8 @@ RUN apk add --no-cache docker git bash curl
 # the CDN and the repo's master branch at whatever commit is HEAD that day. Same house pattern as
 # ci-runner's helm/yq (#88): fetch the release artifact, verify the published checksum, install.
 # renovate: datasource=github-releases depName=nektos/act
-ARG ACT_VERSION=0.2.94
-ARG ACT_SHA256=33e6748e3c07affb6855f19fb7a28bc6c344c1d0888fae0564e6d34d4a71915a
+ARG ACT_VERSION=0.2.99
+ARG ACT_SHA256=244abf6b011257ae959be907d618a8243863991020190c9107e151b545e32cdd
 
 RUN set -eux; \
     install -d /usr/local/bin; \
