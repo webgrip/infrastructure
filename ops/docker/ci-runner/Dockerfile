@@ -1,7 +1,7 @@
 # Release re-entry touch: run 135 dropped this train (npm 404); the matrix is push-diff.
 
 # renovate: datasource=docker depName=ghcr.io/actions/actions-runner versioning=docker
-ARG RUNNER_VERSION=2.338.2@sha256:759a1d94a15b05941aba5196974ff43fe15b4cbba29b694b35cbc32a1166b232
+ARG RUNNER_VERSION=2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 ARG REGISTRY_GHCR=ghcr.io
 ARG REGISTRY_DOCKERHUB=docker.io
 # renovate: datasource=docker depName=docker.io/library/node versioning=docker
@@ -108,8 +108,8 @@ RUN zstd --version
 # binary, piped straight into tar, landing on PATH in the image that runs every CI job in the org.
 # Whatever integrity TLS gives you ends at the CDN; this pins the artifact itself.
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=3.22.1
-ARG HELM_SHA256=896cf63684a42a723d61c980369d6e588330927deb13676ca0d85006dd6da0ea
+ARG HELM_VERSION=3.22.2
+ARG HELM_SHA256=ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd
 RUN set -eux; \
     curl -fsSL "https://get.helm.sh/helm-v${HELM_VERSION}-linux-amd64.tar.gz" -o /tmp/helm.tgz; \
     echo "${HELM_SHA256}  /tmp/helm.tgz" | sha256sum -c -; \
@@ -125,8 +125,8 @@ RUN set -eux; \
 # 4.44.3 -> 4.53.3: nine minor versions stale despite the Renovate annotation. Checksum-verified
 # for the same reason as helm above — this was a bare curl of a binary straight onto PATH.
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=4.54.1
-ARG YQ_SHA256=8e34fc298390875de416e6a4afcb8cabeceb25d9aa8506c1a2f9353cf702ea5f
+ARG YQ_VERSION=4.55.1
+ARG YQ_SHA256=6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9
 RUN set -eux; \
     curl -fsSL "https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64" \
       -o /tmp/yq; \
@@ -156,8 +156,8 @@ RUN set -eux; \
 # attestations; it is its own change, not a side effect of this one. 2.6.4 is the latest 2.x
 # (the action's input default was still on 2.4.3, which is where this pin came from).
 # renovate: datasource=github-releases depName=sigstore/cosign
-ARG COSIGN_VERSION=2.6.5
-ARG COSIGN_SHA256=c3b4f5410e608af03a5eb0aaac84a4313d8da131248e08ff1759ac70c79d1644
+ARG COSIGN_VERSION=2.6.6
+ARG COSIGN_SHA256=5fa3aa8eb78b8bdb29f129ee080a7581b411fa2240e270174f8b0ce18ef78905
 RUN set -eux; \
     curl -fsSL "https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}/cosign-linux-amd64" \
       -o /tmp/cosign; \
@@ -167,8 +167,8 @@ RUN set -eux; \
     cosign version
 
 # renovate: datasource=github-releases depName=anchore/syft
-ARG SYFT_VERSION=1.55.0
-ARG SYFT_SHA256=bb65249542db5fedeeb4d3f9b018b75e7264dbfbbb10486f044581a92f90490d
+ARG SYFT_VERSION=1.58.0
+ARG SYFT_SHA256=8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8
 RUN set -eux; \
     curl -fsSL "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz" \
       -o /tmp/syft.tgz; \
